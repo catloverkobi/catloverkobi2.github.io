@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Romantic Envelope</title>
+<style>
+  :root {
+    --pink-soft: #f7d1d9;
+    --pink-blush: #f2a6b3;
+    --cream-paper: #f9f4ec;
+    --gold-accent: #d4af37;
+    --rose-red: #c94c4c;
+    --text-dark: #4a3c3c;
+    --letter-text: #5a4a3a;
+    --heart-color: #e75480;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #fce8f0 0%, #f9f0e7 100%);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #app {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Envelope */
+  #envelope-container {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(201, 76, 76, 0.2);
+    border-radius: 15px;
+    background: var(--cream-paper);
+    border: 3px solid var(--rose-red);
+    transition: transform 0.3s ease;
+  }
+  #envelope-container:hover {
+    transform: scale(1.05);
+  }
+
+  #envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 140px;
+    background: var(--cream-paper);
+    border-radius: 0 0 15px 15px;
+    border: 3px solid var(--rose-red);
+    border-top: none;
+    box-shadow: inset 0 0 15px #f9d6db;
+  }
+
+  #envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    background: var(--pink-soft);
+    border: 3px solid var(--rose-red);
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease;
+    box-shadow: 0 4px 10px rgba(201, 76, 76, 0.3);
+  }
+
+  #envelope.open #envelope-flap {
+    transform: rotateX(-130deg);
+  }
+
+  #wax-seal {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle, #d45a6a, #a73a4a);
+    border-radius: 50%;
+    border: 3px solid #a73a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(212, 90, 106, 0.6);
+  }
+
+  #wax-seal svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+  }
+
+  #tap-label {
+    margin-top: 15px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--rose-red);
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(242, 166, 179, 0.6);
+  }
+
+  /* Headline Pop */
+  #headline-pop {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: var(--rose-red);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    text-shadow: 0 0 15px rgba(201, 76, 76, 0.5);
+    user-select: none;
+  }
+
+  #headline-pop.show {
+    opacity: 1;
+  }
+
+  /* Letter */
+  #letter-container {
+    margin-top: 20px;
+    padding: 30px 25px;
+    background: var(--cream-paper);
+    border: 3px solid var(--rose-red);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(201, 76, 76, 0.15);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.6s ease;
+    text-align: left;
+  }
+
+  #letter-container.visible {
+    opacity: 1;
+    max-height: 600px;
+  }
+
+  .letter-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--rose-red);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    user-select: none;
+    text-shadow: 0 0 8px rgba(201, 76, 76, 0.3);
+  }
+
+  .letter-message {
+    font-family: Georgia, serif;
+    color: var(--letter-text);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    font-size: 1.15rem;
+  }
+
+  /* Button */
+  #finish-button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #f9a1b0, #f26d7d);
+    border: 3px solid var(--gold-accent);
+    border-radius: 30px;
+    color: white;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 15px rgba(242, 166, 179, 0.5);
+    transition: transform 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #finish-button:hover {
+    transform: scale(1.1);
+  }
+
+  #finish-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Celebration Banner */
+  #celebration-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.97);
+    padding: 30px 40px;
+    border: 3px solid var(--gold-accent);
+    border-radius: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--heart-color);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    box-shadow: 0 10px 30px rgba(231, 84, 128, 0.4);
+    user-select: none;
+  }
+
+  #celebration-banner.show {
+    opacity: 1;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--pink-blush);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 1s ease;
+  }
+
+  .confetti.heart {
+    background: transparent;
+    font-size: 18px;
+    width: auto;
+    height: auto;
+    user-select: none;
+    color: var(--heart-color);
+    text-shadow: 0 0 5px rgba(231, 84, 128, 0.7);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #envelope-flap, #letter-container, #headline-pop, #celebration-banner {
+      transition: none !important;
+    }
+    #finish-button:hover {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Envelope -->
+  <div id="envelope-container" tabindex="0" aria-label="Envelope, tap to open">
+    <div id="envelope">
+      <div id="envelope-flap"></div>
+      <div id="envelope-body"></div>
+      <div id="wax-seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+    </div>
+    <div id="headline-pop" aria-live="polite" role="alert">HAPPY MOTMOT mylove</div>
+  </div>
+  
+  <div id="tap-label">Tap/Click to open</div>
+
+  <!-- Letter -->
+  <div id="letter-container" aria-label="Letter content" role="region" tabindex="0">
+    <div class="letter-title">My Letter to You</div>
+    <div class="letter-message">HAPPY MONTHSARY MYLOVEEE! I'm super happy that we will celebrate another month together, It might have been hard lately but we made it uray no agaddayo ta my heart will always belong to you, stayy safe palagi and focus lng sa study, we can do this po!^^ ILOVEEYOUUUSOMUCHH REYREYY KO!💐</div>
+    <button id="finish-button" aria-label="Finish reading">
+      <svg viewBox="0 0 24 24" fill="white" aria-hidden="true" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      I'm done reading
+    </button>
+  </div>
+
+  <!-- Celebration Banner -->
+  <div id="celebration-banner" role="alert" aria-live="assertive">❤️❤️❤️</div>
+</div>
+
+<script>
+  const envelopeContainer = document.getElementById('envelope-container');
+  const envelope = document.getElementById('envelope');
+  const headlinePop = document.getElementById('headline-pop');
+  const letterContainer = document.getElementById('letter-container');
+  const finishButton = document.getElementById('finish-button');
+  const celebrationBanner = document.getElementById('celebration-banner');
+  const tapLabel = document.getElementById('tap-label');
+
+  let isOpened = false;
+
+  function openEnvelope() {
+    if (isOpened) return;
+    isOpened = true;
+    envelope.classList.add('open');
+    tapLabel.style.opacity = '0';
+
+    setTimeout(() => {
+      headlinePop.classList.add('show');
+      setTimeout(() => {
+        headlinePop.classList.remove('show');
+        setTimeout(() => {
+          letterContainer.classList.add('visible');
+        }, 300);
+      }, 1500);
+    }, 400);
+  }
+
+  function celebrate() {
+    celebrationBanner.classList.add('show');
+
+    for (let i = 0; i < 25; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti heart';
+        confetti.innerHTML = '❤️';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = Math.random() * 100 + '%';
+        confetti.style.fontSize = (Math.random() * 18 + 14) + 'px';
+        confetti.style.color = ['#f2a6b3', '#d4af37', '#c94c4c'][i % 3];
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.style.opacity = '1';
+          confetti.style.transform = `translateY(-${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg)`;
+
+          setTimeout(() => {
+            confetti.style.opacity = '0';
+            setTimeout(() => confetti.remove(), 1000);
+          }, 2000);
+        }, 10);
+      }, i * 100);
+    }
+
+    setTimeout(() => {
+      celebrationBanner.classList.remove('show');
+    }, 4000);
+  }
+
+  envelopeContainer.addEventListener('click', openEnvelope);
+  envelopeContainer.addEventListener('keypress', e => {
+    if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+  });
+
+  finishButton.addEventListener('click', celebrate);
+  finishButton.addEventListener('keypress', e => {
+    if (e.key === 'Enter' || e.key === ' ') celebrate();
+  });
+
+  envelopeContainer.addEventListener('focus', () => {
+    envelopeContainer.style.outline = '2px solid var(--gold-accent)';
+    envelopeContainer.style.outlineOffset = '4px';
+  });
+
+  envelopeContainer.addEventListener('blur', () => {
+    envelopeContainer.style.outline = 'none';
+  });
+</script>
+</body>
+</html>
